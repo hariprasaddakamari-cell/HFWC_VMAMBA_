@@ -1,0 +1,12 @@
+# Copy to official_vmamba_factory.py and adapt to your installed official VMamba.
+# See https://github.com/MzeroMiko/VMamba for dependencies and configuration.
+# Return a module whose forward returns B x D pooled features, and D.
+from torch import nn
+
+def build_backbone():
+    from classification.models.vmamba import VSSM
+    model=VSSM(num_classes=1000, dims=96, depths=[2,2,8,2])
+    # Verify classifier layout against your checked-out revision.
+    dim=model.classifier.head.in_features
+    model.classifier.head=nn.Identity()
+    return model,dim

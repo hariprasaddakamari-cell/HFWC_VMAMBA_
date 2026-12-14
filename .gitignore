@@ -1,0 +1,48 @@
+# Python
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+api_key.txt
+
+# Datasets
+datasets/
+dataset/
+
+# Generated files
+dist/
+build/
+*.log
+# Dataset
+dataset/
+
+# API keys
+api_keys.env
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Frontend
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

@@ -1,0 +1,78 @@
+{
+  "hfwc": {
+    "similarity": 0.7031,
+    "scores": {
+      "batteries": 0.5076,
+      "biological": 0.592,
+      "cardboard": 0.5572,
+      "ceramic": 0.603,
+      "clothes": 0.5949,
+      "e-waste": 0.538,
+      "glass": 0.5055,
+      "hazardous": 0.5023,
+      "medical_waste": 0.634,
+      "metal": 0.4968,
+      "paper": 0.5603,
+      "plastic": 0.4902,
+      "trash": 0.5284,
+      "wood": 0.6445
+    }
+  },
+  "vmamba": {
+    "similarity": 0.7021,
+    "scores": {
+      "batteries": 0.5068,
+      "biological": 0.5856,
+      "cardboard": 0.5591,
+      "ceramic": 0.6148,
+      "clothes": 0.5937,
+      "e-waste": 0.534,
+      "glass": 0.4957,
+      "hazardous": 0.4964,
+      "medical_waste": 0.6288,
+      "metal": 0.4969,
+      "paper": 0.5567,
+      "plastic": 0.4859,
+      "trash": 0.5237,
+      "wood": 0.6377
+    }
+  },
+  "hybrid": {
+    "similarity": 0.7031,
+    "scores": {
+      "batteries": 0.5197,
+      "biological": 0.5962,
+      "cardboard": 0.5588,
+      "ceramic": 0.6156,
+      "clothes": 0.6009,
+      "e-waste": 0.5446,
+      "glass": 0.505,
+      "hazardous": 0.5067,
+      "medical_waste": 0.6369,
+      "metal": 0.5034,
+      "paper": 0.561,
+      "plastic": 0.4952,
+      "trash": 0.5327,
+      "wood": 0.65
+    }
+  },
+  "combined": {
+    "similarity": 0.7026,
+    "scores": {
+      "batteries": 0.5048,
+      "biological": 0.5904,
+      "cardboard": 0.551,
+      "ceramic": 0.6175,
+      "clothes": 0.5955,
+      "e-waste": 0.5387,
+      "glass": 0.5001,
+      "hazardous": 0.5007,
+      "medical_waste": 0.6315,
+      "metal": 0.4972,
+      "paper": 0.5585,
+      "plastic": 0.4886,
+      "trash": 0.5258,
+      "wood": 0.6442
+    }
+  }
+}

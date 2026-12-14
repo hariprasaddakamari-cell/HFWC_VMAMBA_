@@ -1,0 +1,18 @@
+hfwc 1018 accepted 751 others 267 correct among accepted 735
+vmamba 1018 accepted 751 others 267 correct among accepted 737
+hybrid 1018 accepted 753 others 265 correct among accepted 739
+combined 1018 accepted 753 others 265 correct among accepted 739
+batteries correct 55 Others 19
+biological correct 61 Others 14
+cardboard correct 48 Others 27
+ceramic correct 73 Others 2
+clothes correct 60 Others 15
+e-waste correct 51 Others 23
+glass correct 46 Others 23
+hazardous correct 22 Others 20
+medical_waste correct 74 Others 1
+metal correct 38 Others 36
+paper correct 46 Others 27
+plastic correct 37 Others 36
+trash correct 59 Others 16
+wood correct 69 Others 6

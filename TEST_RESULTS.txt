@@ -1,0 +1,69 @@
+Classes: ['batteries', 'biological', 'cardboard', 'ceramic', 'clothes', 'e-waste', 'glass', 'hazardous', 'medical_waste', 'metal', 'paper', 'plastic', 'trash', 'wood'] split sizes: [4756, 1018, 1018] skipped: 0 device: cpu
+hfwc {'epoch': 1, 'train': {'loss': 1.8802770656933796, 'accuracy': 0.36963835155592933}, 'val': {'loss': 1.6992395151926165, 'accuracy': 0.4361493123772102}}
+hfwc {'epoch': 2, 'train': {'loss': 1.4907129747312142, 'accuracy': 0.5082001682085786}, 'val': {'loss': 1.5605607865660036, 'accuracy': 0.48526522593320237}}
+hfwc {'epoch': 3, 'train': {'loss': 1.32155115409896, 'accuracy': 0.5550883095037847}, 'val': {'loss': 1.392034976854774, 'accuracy': 0.5324165029469549}}
+hfwc {'epoch': 4, 'train': {'loss': 1.208489923240559, 'accuracy': 0.595878889823381}, 'val': {'loss': 1.4072298291770555, 'accuracy': 0.5343811394891945}}
+hfwc {'epoch': 5, 'train': {'loss': 1.1088659729247738, 'accuracy': 0.6267872161480236}, 'val': {'loss': 1.3533673567335123, 'accuracy': 0.56286836935167}}
+hfwc {'epoch': 6, 'train': {'loss': 1.029697188917983, 'accuracy': 0.6547518923465097}, 'val': {'loss': 1.3230491830786226, 'accuracy': 0.5638506876227898}}
+hfwc {'epoch': 7, 'train': {'loss': 0.9657824277075726, 'accuracy': 0.6846089150546678}, 'val': {'loss': 1.3083206154625635, 'accuracy': 0.5776031434184676}}
+hfwc test {'loss': 1.1747628733779218, 'accuracy': 0.630648330058939, 'macro_f1': 0.6130744238055036}
+vmamba {'epoch': 1, 'train': {'loss': 1.884280934666665, 'accuracy': 0.3755256518082422}, 'val': {'loss': 1.7380340885085535, 'accuracy': 0.431237721021611}}
+vmamba {'epoch': 2, 'train': {'loss': 1.4911717549405046, 'accuracy': 0.5103027754415476}, 'val': {'loss': 1.5412056136927577, 'accuracy': 0.5147347740667977}}
+vmamba {'epoch': 3, 'train': {'loss': 1.3022279548885645, 'accuracy': 0.573170731707317}, 'val': {'loss': 1.4409856727760293, 'accuracy': 0.5353634577603144}}
+vmamba {'epoch': 4, 'train': {'loss': 1.2036279247426707, 'accuracy': 0.597771236333053}, 'val': {'loss': 1.3710495866908305, 'accuracy': 0.5402750491159135}}
+vmamba {'epoch': 5, 'train': {'loss': 1.0804452698605715, 'accuracy': 0.6389823380992431}, 'val': {'loss': 1.3573500513298573, 'accuracy': 0.5530451866404715}}
+vmamba {'epoch': 6, 'train': {'loss': 0.9987140703441918, 'accuracy': 0.6644238856181666}, 'val': {'loss': 1.2956450320267958, 'accuracy': 0.5776031434184676}}
+vmamba {'epoch': 7, 'train': {'loss': 0.9387824191477642, 'accuracy': 0.6833473507148865}, 'val': {'loss': 1.2834503352056552, 'accuracy': 0.5785854616895875}}
+vmamba test {'loss': 1.147267219959987, 'accuracy': 0.6365422396856582, 'macro_f1': 0.6159783598685621}
+hybrid {'epoch': 1, 'train': {'loss': 1.3337560113083926, 'accuracy': 0.6087047939444912}, 'val': {'loss': 1.3318905495473117, 'accuracy': 0.5609037328094303}}
+hybrid {'epoch': 2, 'train': {'loss': 1.0039810499691784, 'accuracy': 0.674726661059714}, 'val': {'loss': 1.2772226412661651, 'accuracy': 0.5893909626719057}}
+hybrid {'epoch': 3, 'train': {'loss': 0.8842069875101165, 'accuracy': 0.7193019343986543}, 'val': {'loss': 1.2866427035076444, 'accuracy': 0.5844793713163065}}
+hybrid {'epoch': 4, 'train': {'loss': 0.789012781504927, 'accuracy': 0.7464255677039529}, 'val': {'loss': 1.2966564547102204, 'accuracy': 0.5785854616895875}}
+hybrid {'epoch': 5, 'train': {'loss': 0.6998126149628722, 'accuracy': 0.7817493692178301}, 'val': {'loss': 1.301667423951778, 'accuracy': 0.5982318271119843}}
+hybrid {'epoch': 6, 'train': {'loss': 0.6144912947718089, 'accuracy': 0.8088730025231287}, 'val': {'loss': 1.279950945519189, 'accuracy': 0.6021611001964636}}
+hybrid {'epoch': 7, 'train': {'loss': 0.5715141303906228, 'accuracy': 0.8282169890664424}, 'val': {'loss': 1.2936006315667292, 'accuracy': 0.587426326129666}}
+hybrid test {'loss': 1.1538717858895864, 'accuracy': 0.650294695481336, 'macro_f1': 0.6312124494172976}
+PASS associative scan against serial recurrence
+PASS hfwc: 14 outputs, backward, optimizer, reload, 2-view inference; parameters=341,326
+PASS vmamba: 14 outputs, backward, optimizer, reload, 2-view inference; parameters=281,502
+PASS hybrid: 14 outputs, backward, optimizer, reload, 2-view inference; parameters=687,710
+PASS recommendation fallback and battery restriction
+PASS frontend route and no-checkpoint analyze API
+PASS all-model independent scores and resultant category score
+PASS per-category precision/recall/F1 and macro/resultant metrics API
+PASS partial-view damage scores exclude missing and unknown surfaces
+PASS 1–6-view API with only one available checkpoint and no vision key
+PASS class alignment, incompatible taxonomy exclusion, unsupported category metrics
+PASS text-only outbound request; manual scores protected from Gemini response; missing views excluded
+PASS unknown damage and hazardous/unknown category blocked locally, no Gemini request
+PASS quota error preserves local damage scores
+PASS trained classifier category and numeric scores passed as text
+PASS 6792 paths match source records and disjoint splits
+PASS upload of one test photo per class across three checkpoints with matching class lists
+Average 9 of 43 hazardous, 20 of 975 others flagged
+Screen 33 of 43 hazardous, 14 of 975 others flagged
+Combined 34 of 43 hazardous, 32 of 975 others flagged
+PASS two-view alert and restricted recommendations
+Updated visual matcher and hazard checks
+Average 9 of 43 hazardous, 20 of 975 others flagged
+Screen 33 of 43 hazardous, 14 of 975 others flagged
+Combined 34 of 43 hazardous, 34 of 975 others flagged
+PASS two-view alert and restricted recommendations
+hfwc 1018 accepted 751 others 267 correct among accepted 735
+vmamba 1018 accepted 751 others 267 correct among accepted 737
+hybrid 1018 accepted 753 others 265 correct among accepted 739
+combined 1018 accepted 753 others 265 correct among accepted 739
+batteries correct 55 Others 19
+biological correct 61 Others 14
+cardboard correct 48 Others 27
+ceramic correct 73 Others 2
+clothes correct 60 Others 15
+e-waste correct 51 Others 23
+glass correct 46 Others 23
+hazardous correct 22 Others 20
+medical_waste correct 74 Others 1
+metal correct 38 Others 36
+paper correct 46 Others 27
+plastic correct 37 Others 36
+trash correct 59 Others 16
+wood correct 69 Others 6

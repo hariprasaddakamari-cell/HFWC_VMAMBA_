@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HFWC V-Mamba with AI</title>
+<style>
+:root{--green:#164b38;--green2:#23704f;--line:#d9e5dd;--muted:#5c7065;--bg:#f3f7f4;--soft:#edf5ef;--amber:#d69a2b;--red:#c54242}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#20342b;font:15px system-ui,sans-serif}
+header{background:#143c31;color:white;padding:24px max(5vw,20px)}header h1{margin:0;font-size:28px}header p{margin:6px 0;color:#cae4d6}
+main{max-width:1280px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+section{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0}h2{margin:0 0 14px;font-size:19px}h3{font-size:16px;margin:10px 0}small,.muted{color:var(--muted)}label{display:block;margin:8px 0}input,select,textarea,button{font:inherit}input:not([type=file]),select,textarea{width:100%;padding:9px;border:1px solid #c6d5cc;border-radius:7px}button{background:var(--green2);color:white;border:0;border-radius:7px;padding:10px 14px;cursor:pointer}button:disabled{opacity:.5}button.secondary{background:#e4efe8;color:#254d3b}.views{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.upload{border:1px dashed #a9c0af;padding:8px;border-radius:8px;overflow:hidden}.upload strong{display:block;text-transform:capitalize;margin-bottom:6px}.upload .preview-box{height:100px;width:100%;background:#f5f8f5;border:1px solid #e2ebe4;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:8px}.upload img{display:block;width:100%;height:100%;object-fit:contain}.upload input{display:block;max-width:100%;width:100%;min-width:0;font-size:11px}.upload img[hidden],.face img[hidden]{display:none!important}
+#stage{height:300px;background:radial-gradient(#e3efe5,#f6faf6);perspective:700px;display:grid;place-items:center;overflow:hidden;touch-action:none;cursor:grab;border-radius:12px}.cube{width:140px;height:140px;position:relative;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(24deg)}.face{position:absolute;width:140px;height:140px;border:4px solid #94a3a0;background:#e2e8e5;display:flex;align-items:center;justify-content:center;overflow:hidden;backface-visibility:hidden}.face img{width:100%;height:100%;object-fit:contain}.face span{position:absolute;bottom:0;background:#18372cce;color:white;font-size:11px;padding:4px;width:100%;text-align:center}.front{transform:translateZ(70px)}.back{transform:rotateY(180deg) translateZ(70px)}.right{transform:rotateY(90deg) translateZ(70px)}.left{transform:rotateY(-90deg) translateZ(70px)}.top{transform:rotateX(90deg) translateZ(70px)}.bottom{transform:rotateX(-90deg) translateZ(70px)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tools button{padding:6px 10px}.full{grid-column:1/-1}.result{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{padding:12px;background:var(--soft);border-radius:8px;min-width:0}.stat strong{display:block;font-size:21px;overflow-wrap:anywhere}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.model-card{border:1px solid var(--line);border-radius:10px;padding:12px}.model-card strong{display:block;font-size:19px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;margin:10px 0}table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #e5ece7;white-space:nowrap}th{background:#f0f5f1;color:#355345;position:sticky;top:0}tr:last-child td{border-bottom:0}.scorebar{height:7px;background:#e7eee9;border-radius:8px;overflow:hidden;min-width:75px;margin-top:4px}.scorebar span{display:block;height:100%;background:#31885a}.rec{border:1px solid #d5e2d8;padding:14px;border-radius:10px;margin:10px 0}.warning{color:#8a5111;white-space:pre-wrap}.note{background:#f5f7f5;border-left:3px solid #7a9b86;padding:10px;border-radius:5px;color:#52655b;font-size:13px}.badge{display:inline-block;border-radius:20px;background:#e8f2eb;padding:3px 9px;font-size:12px;color:#28553f}.empty{padding:15px;background:#f5f7f5;border-radius:9px;color:#5c7065}.view-block{border:1px solid var(--line);border-radius:9px;padding:10px;margin:10px 0}.view-block summary{cursor:pointer;font-weight:600}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.metric{background:#f0f5f1;border-radius:8px;padding:10px}.metric b{display:block;font-size:19px}.right{text-align:right}
+@media(max-width:850px){main{grid-template-columns:1fr}.full{grid-column:auto}.cards{grid-template-columns:1fr}.result,.metric-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.views{grid-template-columns:repeat(2,1fr)}.result,.metric-grid{grid-template-columns:1fr}header h1{font-size:24px}}
+</style><link rel="stylesheet" href="/static/studio.css"></head>
+<body>
+<header><nav><b><svg width="30" height="32" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 2 13 7v14l-13 7-13-7V9zM2 9l13 7 13-7M15 16v14M9 6l13 7v7"/></svg>Waste Studio</b><a href="#workspace">Inspect</a><a href="#results">Results</a><a href="#evaluation">Evaluation</a></nav></header>
+<div class="intro" id="workspace"><div><span class="kicker">HFWC &nbsp; / &nbsp; V-MAMBA</span><h1>Inspect an item</h1></div><div class="badge" id="online">Checking models…</div></div>
+<main>
+<section><h2>Item photos <span id="count">0 / 6</span></h2><p class="muted">Add photos of one item. The app compares the item with known examples. Uncertain matches appear as Others.</p><button id="openCamera" type="button">Open camera</button> <small>or upload photos below</small>
+<dialog id="cameraDialog" aria-labelledby="cameraHeading">
+<div class="camrow"><h2 id="cameraHeading">Live camera</h2><button id="closeCamera" class="secondary">Done</button></div>
+<video id="feed" autoplay muted playsinline></video>
+<p id="camStatus" role="status"></p>
+<label>Capture angle<select id="captureAngle"></select></label>
+<div class="camrow"><button id="snap" disabled>Capture photo</button><button id="flip" class="secondary" disabled>Switch camera</button></div>
+<p id="camNote" role="status"></p>
+<small>Preview stays on this device. Select Done, then Analyze waste to submit your photos.</small>
+</dialog>
+<div id="uploads" class="views"></div>
+<label>Classification model<select id="model"><option value="all">Compare all models</option><option value="hybrid">Hybrid HFWC–VMamba</option><option value="hfwc">HFWC-Net branch</option><option value="vmamba">VMamba branch</option></select></label>
+<details><summary>Preferences &amp; manual label</summary><label>Optional manual material label (if no checkpoint)<input id="manual" placeholder="e.g. cardboard"></label><label>User preferences<textarea id="preferences" placeholder="Low cost, easy, under 30 minutes"></textarea></label>
+</details><small>Enable photo inspection to send the selected views to Google Gemini for visual analysis.</small><label><input type="checkbox" id="inspectPhotos"> Share selected photos with Gemini for inspection and chat</label><p><button id="analyze">Analyze waste</button></p><p class="warning" id="error" role="alert"></p></section>
+<section><h2>View inspector</h2><div id="stage"><div class="cube" id="cube"></div></div><div class="tools" id="angles"></div><small>Drag the cube or select a side. Each face shows your photo and the condition you chose.</small><div class="tools"><small>Green: intact / slight · Amber: moderate · Red: severe / extreme · Gray: unknown</small></div><details><summary>Model &amp; service details</summary><p class="muted" id="status"></p></details><div id="viewReport" class="muted"></div></section>
+<section class="full" id="results"><h2>Classification</h2><p class="warning">Check the item before reuse. These models can miss hazardous materials. A prediction cannot confirm safety.</p><div id="report"><p class="muted">Upload photos and select Analyze waste to see results.</p></div></section>
+<section class="full"><h2>Scores by category</h2><p class="muted">Every waste category is shown independently. Scores are averaged across uploaded views for each model; the match score also uses the visual classifier.</p><div id="scoreBreakdown" class="empty">Scores will appear after image analysis and a trained checkpoint is available.</div></section>
+<section class="full" id="evaluation"><h2>Model evaluation</h2><p class="muted">These scores describe the original classifiers. For the final visual matcher, see THRESHOLD_RESULTS.txt.</p><div id="metrics"><div class="empty">No test metrics loaded yet. Train a model to display its category-wise evaluation.</div></div><p><button class="secondary" id="refreshMetrics">Refresh model scores</button></p></section>
+<section class="full"><h2>Condition &amp; next steps</h2><div id="damageReport"></div><div id="recommendations"><p class="muted">Recommendations will appear after image analysis.</p></div></section>
+</main>
+<script>
+const setPhoto={};
+const views=['front','back','left','right','top','bottom'], $=id=>document.getElementById(id), selected={}, urls={};let history=[],last=null,rx=-18,ry=24,drag=null;const session=crypto.randomUUID?crypto.randomUUID():String(Date.now());
+function el(tag,text,cls){let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function pct(x){return x==null?'Not available':(x*100).toFixed(1)+'%'}
+function rotate(){ $('cube').style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`}
+function show(v){let angles={front:[0,0],back:[0,180],right:[0,-90],left:[0,90],top:[-90,0],bottom:[90,0]};[rx,ry]=angles[v];rotate();let r=last?.condition.views[v];$('viewReport').textContent=v+': '+(r?r.severity+' — '+r.observations:'Not assessed')}
+// Keep image elements hidden until a real photo has decoded successfully.
+for (const v of views) {
+  const wrap=el('label',undefined,'upload');
+  wrap.append(el('strong',v));
+  const preview=el('div',undefined,'preview-box');
+  const im=el('img'); im.alt=v+' photo'; im.hidden=true;
+  preview.append(im);
+  const add=el('span','+','add');preview.append(add);
+  const clear=el('button','×','clear');clear.type='button';clear.setAttribute('aria-label','Remove '+v);
+  clear.onclick=e=>{e.preventDefault();input.value='';input.onchange()};wrap.append(clear); wrap.append(preview);
+  const input=el('input'); input.type='file'; input.accept='image/*';
+  input.addEventListener('click',e=>{if($('analyze').disabled)e.preventDefault()});
+  input.setAttribute('aria-label','Upload '+v+' photo');
+  wrap.append(input);
+  const condition=el('select'); condition.id='damage-'+v; condition.disabled=true;
+  condition.setAttribute('aria-label',v+' user-reported damage');
+  for(const level of ['unknown','intact','slight','moderate','severe','extreme']){const opt=el('option',level==='unknown'?'Unknown':level);opt.value=level;condition.append(opt);}
+  wrap.append(condition); $('uploads').append(wrap); condition.onchange=()=>resetResults();
+  const face=el('div',undefined,'face '+v), fi=el('img'), label=el('span',v+' · missing');
+  fi.alt=v+' photo'; fi.hidden=true; face.append(fi,label);
+  face.id='face-'+v; $('cube').append(face);
+  const btn=el('button',v,'secondary'); btn.onclick=()=>show(v); $('angles').append(btn);
+  function clearPreview(){
+    im.hidden=true; fi.hidden=true;
+    im.removeAttribute('src'); fi.removeAttribute('src');
+    if(urls[v]) URL.revokeObjectURL(urls[v]);
+    wrap.classList.remove('filled');delete selected[v];$('count').textContent=Object.keys(selected).length+' / 6'; delete urls[v]; condition.value="unknown"; condition.disabled=true;
+  }
+  function resetResults(){
+    $('damageReport').replaceChildren();last=null; window.dispatchEvent(new Event("inspectionreset")); history=[]; $('viewReport').textContent='';
+    $('report').replaceChildren(el('p','Photos changed. Analyze again.','muted'));
+    $('scoreBreakdown').textContent='Scores will appear after analysis.';
+    $('recommendations').textContent='Recommendations will appear after analysis.';
+    for(const side of views){
+      const f=$('face-'+side); f.style.borderColor='#94a3a0';
+      f.querySelector('span').textContent=side+(selected[side]?' · unassessed':' · missing');
+    }
+  }
+  im.addEventListener('load',()=>{if(urls[v] && im.src===urls[v]) im.hidden=false;});
+  fi.addEventListener('load',()=>{if(urls[v] && fi.src===urls[v]) fi.hidden=false;});
+  fi.addEventListener('error',()=>{fi.hidden=true;});
+  im.addEventListener('error',()=>{
+    if(!urls[v]) return;
+    clearPreview(); input.value=''; resetResults();
+    $('error').textContent='Could not open the '+v+' photo. Please select a valid image.';
+  });
+  input.onchange=()=>setPhoto[v](input.files[0]);
+  setPhoto[v]=file=>{
+    input.value='';
+    clearPreview(); $('error').textContent='';
+    if(file){
+      selected[v]=file;wrap.classList.add('filled');$('count').textContent=Object.keys(selected).length+' / 6';show(v); urls[v]=URL.createObjectURL(selected[v]);
+      im.src=fi.src=urls[v]; condition.disabled=false;
+    }
+    resetResults();
+  };
+}
+$('stage').onpointerdown=e=>{drag=[e.clientX,e.clientY];$('stage').setPointerCapture(e.pointerId)};$('stage').onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.6;rx-=(e.clientY-drag[1])*.6;drag=[e.clientX,e.clientY];rotate()};$('stage').onpointerup=$('stage').onpointercancel=()=>drag=null;
+function addStat(parent,label,value){let n=el('div',undefined,'stat');n.append(el('small',label),el('strong',value));parent.append(n)}
+function modelLabel(name){return ({hfwc:'HFWC-Net',vmamba:'VMamba',hybrid:'Hybrid HFWC–VMamba'})[name]||name}
+function scoreTable(rows,modelNames,includeResult=true){let wrap=el('div',undefined,'table-wrap'),table=el('table'),thead=el('thead'),hr=el('tr');for(let t of ['Waste category',...modelNames.map(modelLabel),...(includeResult?['Match score']:[])])hr.append(el('th',t));thead.append(hr);table.append(thead);let body=el('tbody');for(let row of rows){let tr=el('tr');tr.append(el('td',row.category));for(let name of modelNames){let s=row[name];tr.append(el('td',s==null?'N/A':pct(s)))}if(includeResult)tr.append(el('td',row.resultant==null?'N/A':pct(row.resultant)));body.append(tr)}table.append(body);wrap.append(table);return wrap}
+function renderScreen(host,p){
+ const h=p.hazard_screen;
+ const alert=!!h?.flagged || p.top_candidate==='hazardous'||p.original_candidate==='hazardous';
+ const box=el('article',undefined,'hazbox'+(alert?' flagged':''));
+ box.setAttribute('role','status');
+ box.append(el('strong',alert?'Potential hazardous waste · Avoid reuse':h?.scores?'Paint & pesticide screening':'Hazard screening unavailable'));
+ if(h?.scores){
+  box.append(el('p',h.flagged?'At least one photo crossed the alert threshold. Review the label with a local waste service.':alert?'The main classifier flagged the item. Seek a manual assessment.':'No photo crossed the alert threshold. Other hazards may still be present.'));
+  for(const [name,score] of Object.entries(h.scores)){
+   const row=el('div',undefined,'angleScore'),bar=el('progress');bar.max=1;bar.value=score;bar.setAttribute('aria-label',name+' screening score');
+   row.append(el('span',name),bar,el('b',pct(score)));box.append(row)
+  }
+  box.append(el('small','Alert threshold '+pct(h.threshold)+' · Screening scores do not measure safety or chemical contents.'));
+ }else box.append(el('p','Manual review required. Reuse suggestions are disabled.'));
+ host.append(box)
+}
+function renderPrediction(d){last=d;window.dispatchEvent(new Event("inspectionreset"));let report=$('report');report.replaceChildren();let p=d.prediction,models=p.model_scores||{},modelNames=['hfwc','vmamba','hybrid'],stats=el('div',undefined,'result');if(p.confidence!=null)report.append(el('p',p.top_candidate+' · Required score '+pct(p.minimum_confidence)+(p.below_threshold?' · '+p.rejection_reason:' · Accepted'),'badge'));if(p.similarity!=null)report.append(el('p','Visual similarity '+p.similarity.toFixed(3)+' · Minimum '+p.minimum_similarity.toFixed(3)+' · Based on the three closest training examples for this category.','muted'));renderScreen(report,p);addStat(stats,'Final category',p.category||'Unknown');addStat(stats,p.below_threshold?'Highest score · '+p.top_candidate:'Classifier score',p.confidence<p.minimum_confidence&&pct(p.confidence)===pct(p.minimum_confidence)?'<'+pct(p.minimum_confidence):pct(p.confidence));addStat(stats,'Uploaded views',String(d.coverage)+'/6');addStat(stats,'Models contributing',String(p.models_used?.length||0)+'/3');report.append(stats,el('p',p.source+' · '+(p.confidence==null?'No trained model score available':('Scores averaged across uploaded views'+(p.models_used?.length>1?' and available models':''))),'muted'),el('p',`Missing views: ${d.missing_views.join(', ')||'none'}`),el('p',d.warnings.join('\n'),'warning'));
+let cards=el('div',undefined,'cards');for(let name of modelNames){let r=models[name],card=el('div',undefined,'model-card');card.append(el('small',modelLabel(name)),el('strong',r?.category||'Not available'),el('p','Average category score: '+pct(r?.confidence)));card.append(el('span',(p.model_status?.[name]||'Not available')+(p.models_used?.includes(name)?' · contributes to result':''),'badge'));cards.append(card)}if(modelNames.length)report.append(el('h3','Original classifier scores'),cards);else report.append(el('div','No trained checkpoint is available. A manual label is not a model prediction.','empty'));
+let cond=d.condition;report.append(el('h3','Visible condition'));let damage=el('div',undefined,'result');addStat(damage,'Overall condition',cond.overall);addStat(damage,'Reuse potential',cond.reuse_potential);addStat(damage,'Safety review',cond.hazard?'Caution / restricted':'Conditional');addStat(damage,'Assessment source',cond.source||'Not available');report.append(damage);for(let v of views){let r=cond.views[v],f=$('face-'+v);if(!r)continue;f.style.borderColor=({intact:'#31885a',slight:'#31885a',moderate:'#d69a2b',severe:'#c54242',extreme:'#c54242',unknown:'#94a3a0'})[r.severity];f.querySelector('span').textContent=v+' · '+r.severity}
+renderDamage(cond);if(cond.inspection){const link=el('a','View damaged parts and reuse method');link.href='#damageReport';report.prepend(link)}renderSurfaceScores(d,report);renderCategoryScores(p,modelNames);renderRecommendations(cond);}
+function renderCategoryScores(p,modelNames){let host=$('scoreBreakdown');host.replaceChildren();let resultant=p.class_scores||[];if(!Object.keys(p.model_scores||{}).length){host.append(el('p','No category-wise score is available until a trained checkpoint is loaded.','empty'));return}let maps={};for(let name of modelNames)maps[name]=Object.fromEntries((p.model_scores[name]?.class_scores||[]).map(r=>[r.category,r.score]));let cats=[...new Set([...resultant.map(r=>r.category),...modelNames.flatMap(n=>Object.keys(maps[n]))])];let resultMap=Object.fromEntries(resultant.map(r=>[r.category,r.score]));let rows=cats.map(category=>{let o={category,resultant:resultMap[category]??null};for(let n of modelNames)o[n]=maps[n]?.[category]??null;return o});host.append(el('p','Closest match: '+p.top_candidate+' · '+pct(p.confidence),'badge'));host.append(scoreTable(rows,modelNames,true));host.append(el('p','Each model column is that model’s average softmax score for the category across all uploaded views. The match score combines 75% visual classifier and 25% selected model average. These are model confidence scores, not measured accuracy or a guarantee of correctness.','note'));
+for(let name of modelNames){let details=el('details',undefined,'view-block');details.open=false;details.append(el('summary',modelLabel(name)+' — individual view scores'));let model=p.model_scores[name];for(let side of views){let v=model?.per_view?.find(row=>row.view===side);if(!v){details.append(el('p',side+' · '+(last.missing_views.includes(side)?'Not uploaded':'Model score unavailable'),'muted'));continue}let sub=el('div',undefined,'view-block');sub.append(el('strong',v.view+' · '+v.category+' · '+pct(v.confidence)));let rows2=(v.class_scores||[]).map(r=>({category:r.category,[name]:r.score}));sub.append(scoreTable(rows2,[name],false));details.append(sub)}host.append(details)}}
+function renderSurfaceScores(d,host){let c=d.condition,p=d.prediction;host.append(el('h3','Surface-wise inspection and damage scores'));let stats=el('div',undefined,'result');addStat(stats,'Average visible severity',c.damage_average==null?'N/A':c.damage_average.toFixed(1)+'/100');addStat(stats,'Resultant severity (worst assessed)',c.damage_resultant==null?'N/A':c.damage_resultant+'/100');addStat(stats,'Assessed surfaces',String(c.assessed_views||0)+'/6');addStat(stats,'Uploaded surfaces',d.coverage+'/6');host.append(stats);let wrap=el('div',undefined,'table-wrap'),table=el('table'),head=el('thead'),tr=el('tr');for(let h of ['Surface','Status','HFWC top prediction','VMamba top prediction','Hybrid top prediction','Damage index','Observation'])tr.append(el('th',h));head.append(tr);table.append(head);let body=el('tbody');for(let side of views){let r=c.surface_scores?.[side]||{},t=el('tr');let scores=['hfwc','vmamba','hybrid'].map(n=>{let v=p.model_scores?.[n]?.per_view?.find(v=>v.view===side);return v?v.category+' · '+pct(v.confidence):'N/A'});for(let val of [side,r.status||'Not assessed',...scores,r.score==null?'N/A':r.score+'/100 · '+r.severity,r.observations||'Not available'])t.append(el('td',val));body.append(t)}table.append(body);wrap.append(table);host.append(wrap,el('p','Severity index: intact 0, slight 25, moderate 50, severe 75, extreme 100. Average uses assessed views only; worst observed severity is the conservative resultant. Not a physical damage percentage. Missing views are unknown, not intact.','note'))}
+function renderRecommendations(c){let host=$('recommendations');host.replaceChildren();host.append(el('p','Reuse potential: '+c.reuse_potential+' · '+(c.hazard?'Caution / restricted reuse':'Conditional only')),el('p',c.source||'Condition assessment source','muted'),el('p','Recommendation source: '+(c.recommendation_source||'Local safety guidance'),'muted'));for(let v of views){let r=c.views[v];if(r)host.append(el('p',v+': '+r.severity+' — '+r.observations))}for(let r of c.recommendations||[]){history.push(r.title);let card=el('article',undefined,'rec');card.append(el('h3',r.title),el('p',[r.type,r.cost,r.time,r.difficulty].filter(Boolean).join(' · ')),el('p','Materials: '+(r.materials||[]).join(', ')));let list=el('ol');for(let step of r.steps||[])list.append(el('li',step));card.append(list,el('p','Safety: '+r.safety,'warning'));let actions=el('div',undefined,'tools');for(let rating of ['like','dislike']){let btn=el('button',rating,'secondary');btn.onclick=async()=>{try{await sendFeedback(r.title,rating);btn.textContent='Saved';btn.disabled=true}catch(e){alert(e.message)}};actions.append(btn)}card.append(actions);host.append(card)}host.append(el('p','Condition is user-reported, not a model measurement or safety certification.','note'))}
+async function sendFeedback(title,rating){let reason=rating==='dislike'?(prompt('Why was this recommendation not useful?')||''):'',r=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session,title,rating,reason})});if(!r.ok)throw Error('Feedback not saved')}
+$('analyze').onclick=async()=>{let names=views.filter(v=>selected[v]);if(!names.length){$('error').textContent='Upload at least one image.';return}$('inspectPhotos').disabled=true;let fd=new FormData();fd.append('inspect_photos',String($('inspectPhotos').checked));for(let v of names)fd.append('files',selected[v]);fd.append('views',JSON.stringify(names));fd.append('manual_damage',JSON.stringify(Object.fromEntries(names.map(v=>[v,$('damage-'+v).value]))));fd.append('model',$('model').value);fd.append('manual_category',$('manual').value);fd.append('preferences',$('preferences').value);fd.append('history',JSON.stringify(history.slice(-30)));$('openCamera').disabled=true;$('analyze').disabled=true;
+document.querySelectorAll('.clear,#model,.upload select').forEach(x=>x.disabled=true);$('error').textContent='';$('analyze').textContent='Analyzing…';try{
+if(!await checkBackend())return;
+let r;
+try{r=await fetch('/api/analyze',{method:'POST',body:fd})}
+catch{
+ if(await checkBackend())$('error').textContent='The upload was interrupted. Try one smaller JPEG and check the terminal for errors.';
+ return;
+}
+if(!r.headers.get('content-type')?.includes('application/json')) throw Error('Analysis returned HTTP '+r.status+'. Check the server terminal.');
+let d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Analysis failed');renderPrediction(d);$('results').scrollIntoView({behavior:'smooth'})}catch(e){$('error').textContent=e.message}finally{$('inspectPhotos').disabled=false;$('openCamera').disabled=false;$('analyze').disabled=false;
+document.querySelectorAll('.clear,#model').forEach(x=>x.disabled=false);
+for(const v of views)$('damage-'+v).disabled=!selected[v];$('analyze').textContent='Analyze waste'}};
+function renderMetrics(data){let host=$('metrics');host.replaceChildren();let names=['hfwc','vmamba','hybrid'];host.append(el('p','Evaluation reports available: '+(data.available?.length||0)+'/3','badge'));const overview=el('div',undefined,'cards');
+for(const name of data.available||[]){
+ const m=data.models[name], card=el('div',undefined,'model-card');
+ const bar=el('progress');bar.max=1;bar.value=m.resultant_score;bar.setAttribute('aria-label',modelLabel(name)+' held-out accuracy');
+ card.append(el('small',modelLabel(name)),el('strong',pct(m.resultant_score)+' accuracy'),bar,el('small',pct(m.macro_average.f1)+' macro F1 · Best epoch '+m.best_epoch));overview.append(card)
+}
+host.append(overview);
+if(!data.available?.length){host.append(el('p','No held-out test metrics are available yet. Add your dataset and train at least one model; the dashboard will then show its category-wise scores.','empty'));return}for(let name of names){let m=data.models?.[name]||{error:'No evaluation report available.'},block=el('details',undefined,'view-block');if(m.error){block.append(el('summary',modelLabel(name)),el('p',m.error,'warning'));host.append(block);continue}block.append(el('summary',modelLabel(name)+' · Class metrics'));let grid=el('div',undefined,'metric-grid');let average=m.macro_average||{};let acc=m.resultant_score;for(let [label,value] of [['Best-epoch training accuracy',m.training_accuracy],['Best validation accuracy',m.validation_accuracy],['Resultant test accuracy',acc],['Macro-average precision',average.precision],['Macro-average recall',average.recall],['Macro-average F1',average.f1]]){let item=el('div',undefined,'metric');item.append(el('small',label),el('b',pct(value)));grid.append(item)}block.append(grid,el('p',`Best epoch: ${m.best_epoch??'N/A'} · Train: ${m.split_counts?.train??'N/A'} · Validation: ${m.split_counts?.validation??'N/A'} · Test: ${m.test_samples} · Categories with test samples: ${m.categories_evaluated}/${m.categories.length}.`,'muted'));let rows=m.categories.map(r=>({category:r.category,precision:r.precision,recall:r.recall,f1:r.f1,support:r.support}));let wrap=el('div',undefined,'table-wrap'),table=el('table'),head=el('thead'),tr=el('tr');for(let h of ['Category','Precision','Recall','F1 score','Test images'])tr.append(el('th',h));head.append(tr);table.append(head);let body=el('tbody');for(let row of rows){let t=el('tr');for(let val of [row.category,pct(row.precision),pct(row.recall),pct(row.f1),String(row.support)])t.append(el('td',val));body.append(t)}table.append(body);wrap.append(table);block.append(wrap,el('p','Macro average is the unweighted mean across categories with test support. Unsupported categories are not scored as zero. Resultant test accuracy is total correct predictions divided by all held-out test images.','note'));host.append(block)}}
+async function refreshMetrics(){try{let r=await fetch('/api/metrics');if(!r.ok)throw Error('Could not load evaluation metrics');renderMetrics(await r.json())}catch(e){$('metrics').textContent=e.message}}
+$('refreshMetrics').onclick=refreshMetrics;
+async function checkBackend(){
+  try{
+    if(location.protocol==='file:')throw Error();
+    const r=await fetch('/api/status',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    if(!r.ok)throw Error();
+    const d=await r.json();
+    if(!Array.isArray(d.checkpoints))throw Error();
+    $('online').textContent=d.checkpoints.length+' checkpoints available';
+    $('status').textContent='Trained checkpoints: '+d.checkpoints.join(', ')+' · Gemini: '+(d.vision_configured?'configured':'not configured');
+    return true;
+  }catch{
+    $('online').textContent='Backend unavailable';
+    $('error').textContent='Cannot reach Waste Studio at '+location.origin+'. Run START_WINDOWS.bat and use the tab it opens. Keep the terminal running. Do not use Live Server or open index.html directly.';
+    return false;
+  }
+}
+checkBackend();
+refreshMetrics();
+</script><script src="/static/camera.js"></script><script src="/static/damage.js"></script><script src="/static/chat.js"></script></body></html>
